@@ -45,7 +45,6 @@
     <string name="dolby_reset_all_toast">Bütün profiller sıfırlandı</string>
     <string name="dolby_hp_virtualizer_dolby_strength">Çevresel ses gücü</string>
     <string name="dolby_dialogue_enhancer_dolby_strength">Diyalog artırıcı şiddeti</string>
-    <string name="dolby_notification_listener_label">Dolby Atmos Servisi</string>
     <string name="loading">Loading...</string>
 
     <!-- Dolby profiles -->
@@ -146,11 +145,6 @@
     <string name="preset_import_failed">İçeri aktarım başarısız</string>
 
     <!-- Notification Access -->
-    <string name="notification_access_required">Bildirim izni gerekli</string>
-    <string name="notification_access_required_desc">Dolby Atmos\'un arkaplanda çalışabilmesi ve otomatik profil değişimi için bildirim erişimine izin verin.</string>
-    <string name="enable_notification_access">Bildirim izni ver</string>
-    <string name="enable_notification_access_desc">Dolby Atmos\'un arkaplanda çalışabilmesi ve otomatik profil değişimi için bildirim erişimine izin verin.</string>
-    <string name="notification_access_permission_details">Bu izin Dolby Atmos\'un:\n\n• Sürekli olarak arkaplanda çalışmasına\n• Otomatik olarak profil arasında geçişlere\n• Uygulama içi sesleri dinlemeye\n\nİzin verir.\nBildirimler okunmaz veya değiştirilmez.</string>
     <string name="open_settings">Ayarları aç</string>
     <string name="cancel">İptal et</string>
 

@@ -228,22 +228,45 @@ private fun ModernAdvancedSettingsContent(
                                 )
                             }
                         }
+
+                        Spacer(modifier = Modifier.height(12.dp))
+                        ModernSettingSwitch(
+                            title = stringResource(R.string.dolby_virtual_bass),
+                            subtitle = stringResource(R.string.dolby_virtual_bass_summary),
+                            checked = state.profileSettings.virtualBassEnabled,
+                            onCheckedChange = { viewModel.setVirtualBass(it) },
+                            icon = Icons.Default.GraphicEq
+                        )
                     }
                 }
             }
             
-            item {
-                ModernSettingsCard(
-                    title = "Volume Leveler",
-                    icon = Icons.Default.VolumeDown
-                ) {
-                    ModernSettingSwitch(
+            if (viewModel.volumeLevelerSupported) {
+                item {
+                    ModernSettingsCard(
                         title = stringResource(R.string.dolby_volume_leveler),
-                        subtitle = stringResource(R.string.dolby_volume_leveler_summary),
-                        checked = state.settings.volumeLevelerEnabled,
-                        onCheckedChange = { viewModel.setVolumeLeveler(it) },
-                        icon = Icons.Default.BarChart
-                    )
+                        icon = Icons.Default.VolumeDown
+                    ) {
+                        ModernSettingSwitch(
+                            title = stringResource(R.string.dolby_volume_leveler),
+                            subtitle = stringResource(R.string.dolby_volume_leveler_summary),
+                            checked = state.settings.volumeLevelerEnabled,
+                            onCheckedChange = { viewModel.setVolumeLeveler(it) },
+                            icon = Icons.Default.BarChart
+                        )
+                        AnimatedVisibility(visible = state.settings.volumeLevelerEnabled) {
+                            Column {
+                                Spacer(modifier = Modifier.height(16.dp))
+                                ModernSettingSlider(
+                                    title = stringResource(R.string.dolby_volume_leveler_amount),
+                                    value = state.profileSettings.volumeLevelerAmount,
+                                    onValueChange = { viewModel.setVolumeLevelerAmount(it.toInt()) },
+                                    valueRange = 0f..10f,
+                                    steps = 9
+                                )
+                            }
+                        }
+                    }
                 }
             }
             
@@ -308,6 +331,34 @@ private fun ModernAdvancedSettingsContent(
                                     onValueChange = { viewModel.setDialogueEnhancerAmount(it.toInt()) },
                                     valueRange = 1f..12f,
                                     steps = 10
+                                )
+                            }
+                        }
+                    }
+                }
+
+                item {
+                    ModernSettingsCard(
+                        title = stringResource(R.string.dolby_reverb_suppression),
+                        icon = Icons.Default.SpatialAudio
+                    ) {
+                        ModernSettingSwitch(
+                            title = stringResource(R.string.dolby_reverb_suppression),
+                            subtitle = stringResource(R.string.dolby_reverb_suppression_summary),
+                            checked = state.profileSettings.reverbSuppressionEnabled,
+                            onCheckedChange = { viewModel.setReverbSuppression(it) },
+                            icon = Icons.Default.SpatialAudio
+                        )
+
+                        AnimatedVisibility(visible = state.profileSettings.reverbSuppressionEnabled) {
+                            Column {
+                                Spacer(modifier = Modifier.height(16.dp))
+                                ModernSettingSlider(
+                                    title = stringResource(R.string.dolby_reverb_suppression_amount),
+                                    value = state.profileSettings.reverbSuppressionAmount,
+                                    onValueChange = { viewModel.setReverbSuppressionAmount(it.toInt()) },
+                                    valueRange = 0f..9f,
+                                    steps = 8
                                 )
                             }
                         }

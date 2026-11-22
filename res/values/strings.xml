@@ -53,7 +53,6 @@
     <string name="dolby_reset_all_toast">Succesfully reset all profiles</string>
     <string name="dolby_hp_virtualizer_dolby_strength">Surround virtualizer Strength</string>
     <string name="dolby_dialogue_enhancer_dolby_strength">Dialogue enhancer Strength</string>
-    <string name="dolby_notification_listener_label">Dolby Atmos Service</string>
     <string name="loading">Loading...</string>
 
     <!-- Dolby profiles -->
@@ -167,12 +166,6 @@
     <string name="preset_export_failed">Export failed</string>
     <string name="preset_import_failed">Import failed</string>
 
-    <!-- Notification Access -->
-    <string name="notification_access_required">Notification Access Required</string>
-    <string name="notification_access_required_desc">Enable notification access to keep Dolby Atmos running in the background and allow automatic profile switching.</string>
-    <string name="enable_notification_access">Enable Notification Access</string>
-    <string name="enable_notification_access_desc">Enable notification access to keep Dolby Atmos running in the background and allow automatic profile switching.</string>
-    <string name="notification_access_permission_details">This permission allows Dolby Atmos to:\n\n• Run continuously in the background\n• Automatically switch audio profiles\n• Monitor foreground apps\n\nYour notifications will not be read or modified.</string>
     <string name="open_settings">Open Settings</string>
     <string name="cancel">Cancel</string>
 
@@ -213,4 +206,15 @@
     <string name="dolby_autoeq_search">Search</string>
     <string name="dolby_autoeq_active">Active profile</string>
     <string name="dolby_autoeq_selected">Selected profile</string>
+
+    <!-- Extra DAP controls -->
+    <string name="dolby_ieq_amount">Intensity</string>
+    <string name="dolby_virtual_bass">Virtual bass</string>
+    <string name="dolby_virtual_bass_summary">Adds bass harmonics the speaker cannot play on its own</string>
+    <string name="dolby_reverb_suppression">Reverb reduction</string>
+    <string name="dolby_reverb_suppression_summary">Cuts room echo so voices sound closer</string>
+    <string name="dolby_reverb_suppression_amount">Reduction strength</string>
+    <string name="dolby_volume_leveler_amount">Leveler strength</string>
+    <string name="dolby_geq_enable">Graphic equalizer</string>
+    <string name="dolby_geq_enable_summary">Turns the curve set in Equalizer on or off</string>
 </resources>

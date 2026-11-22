@@ -177,9 +177,6 @@ private fun ModernDolbySettingsContent(
             )
         }
 
-        item {
-            NotificationListenerPermissionCard()
-        }
 
         item {
             AnimatedVisibility(
@@ -200,10 +197,21 @@ private fun ModernDolbySettingsContent(
                 enter = fadeIn() + expandVertically(),
                 exit = fadeOut() + shrinkVertically()
             ) {
-                ModernIeqSelector(
-                    currentPreset = state.profileSettings.ieqPreset,
-                    onPresetChange = { viewModel.setIeqPreset(it) }
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    ModernIeqSelector(
+                        currentPreset = state.profileSettings.ieqPreset,
+                        onPresetChange = { viewModel.setIeqPreset(it) }
+                    )
+                    AnimatedVisibility(visible = state.profileSettings.ieqPreset != 0) {
+                        ModernSettingSlider(
+                            title = stringResource(R.string.dolby_ieq_amount),
+                            value = state.profileSettings.ieqAmount,
+                            onValueChange = { viewModel.setIeqAmount(it.toInt()) },
+                            valueRange = 0f..10f,
+                            steps = 9
+                        )
+                    }
+                }
             }
         }
 

@@ -33,6 +33,7 @@ class DolbyEffectService : Service() {
     private lateinit var repository: DolbyRepository
     private lateinit var deviceStateManager: DeviceStateManager
     private var previousActiveDevice: AudioDeviceInfo? = null
+    private var playing = false
 
     private val audioDeviceCallback = object : AudioDeviceCallback() {
         override fun onAudioDevicesAdded(addedDevices: Array<AudioDeviceInfo>) {
@@ -55,16 +56,23 @@ class DolbyEffectService : Service() {
 
     private val playbackCallback = object : AudioManager.AudioPlaybackCallback() {
         override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>?) {
+            // Once when playback starts after silence. The callback fires on every change of any
+            // player (a notification sound, a game's streams, a pause), and each apply wrote the
+            // whole profile to the DAP effect again while audio was playing.
             val isActive = configs?.any { it.isActive } == true
-            if (isActive) {
+            if (isActive && !playing) {
                 repository.applySavedState()
             }
+            playing = isActive
         }
     }
 
     override fun onCreate() {
         super.onCreate()
-        repository = DolbyRepository(this)
+        repository = DolbyRepository.getOrNull(this) ?: run {
+            stopSelf()
+            return
+        }
         deviceStateManager = DeviceStateManager(this)
         val currentDevice = getCurrentOutputDevice()
         if (currentDevice != null) {
@@ -152,12 +160,14 @@ class DolbyEffectService : Service() {
         "name=$productName,type=$type,id=$id,address=$address,isSink=$isSink"
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (!::repository.isInitialized) return START_NOT_STICKY
         repository.applySavedState()
         return START_STICKY
     }
 
     override fun onDestroy() {
         super.onDestroy()
+        if (!::repository.isInitialized) return
         if (isDeviceStateMemoryEnabled) {
             previousActiveDevice?.let { device ->
                 val key = deviceStateManager.deviceKey(device)
